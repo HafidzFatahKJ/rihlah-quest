@@ -1,8 +1,19 @@
-# Rihlah Quest
+<img src="docs/gambar/kepala.png" width="100%" alt="Rihlah Quest, pencatat kebiasaan bergaya game pixel dengan suasana gurun">
 
 Aplikasi pencatat kebiasaan baik (habit tracker) bergaya game pixel, dengan suasana perjalanan kafilah di gurun pada masa Rasulullah. Setiap kebiasaan yang selesai membuat tunggangan (unta, kuda, atau elang) maju menuju oase. Tidak ada gambar manusia di aplikasi ini.
 
-![Beranda Rihlah Quest](docs/gambar/beranda.png)
+## Tampilan
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/gambar/beranda.png" alt="Beranda"><br><b>Beranda</b></td>
+    <td width="50%" align="center"><img src="docs/gambar/kebiasaan.png" alt="Kebiasaan"><br><b>Kebiasaan</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/gambar/pasar.png" alt="Pasar"><br><b>Pasar</b></td>
+    <td width="50%" align="center"><img src="docs/gambar/laporan.png" alt="Laporan"><br><b>Laporan</b></td>
+  </tr>
+</table>
 
 ## Fitur
 
@@ -19,46 +30,20 @@ Aplikasi pencatat kebiasaan baik (habit tracker) bergaya game pixel, dengan suas
 
 Aturan permainan: kebiasaan mudah memberi +10 langkah dan +5 kurma, sedang +20 dan +10, sulit +30 dan +15. Setiap 100 langkah, level naik 1.
 
-## Tampilan
+## Teknologi
 
-| Kebiasaan | Jadwal |
+| Bagian | Dipakai |
 |---|---|
-| ![Kebiasaan](docs/gambar/kebiasaan.png) | ![Jadwal](docs/gambar/jadwal.png) |
-| **Pasar** | **Laporan** |
-| ![Pasar](docs/gambar/pasar.png) | ![Laporan](docs/gambar/laporan.png) |
+| Antarmuka | Vue 3, Vite, AdminLTE, Bootstrap |
+| Backend | Laravel (PHP) |
+| Database | MySQL atau MariaDB |
+| Desktop | NW.js |
+| Tabel dan grafik | Tabulator, Highcharts |
+| PDF | html2pdf, mPDF |
 
-## Teknologi dan penerapannya
+Penerapannya di kode dan struktur folder dijelaskan di [catatan teknis](docs/catatan-teknis.md).
 
-| Bagian | Dipakai di |
-|---|---|
-| Vue 3 + Vite, vue-router (hash) | `frontend/src` |
-| Variabel, fungsi, if/switch, array, perulangan | `fungsi.js`, `Beranda.vue`, `Laporan.vue`, `Utama.php` |
-| Library JS: CDN (AdminLTE, Bootstrap, Tabulator, SweetAlert2) dan file (Highcharts, html2pdf) | `index.html` |
-| Offline Storage (localStorage) | `fungsi.js` (simpanPengguna, ambilPengguna) |
-| API Laravel: controller `Utama`, model `Mdata`, respons `kode`/`status`/`data` | `backend/app` |
-| Client Handler (fetch GET/POST) | `fungsi.js` (kirimData), `Tentang.vue` |
-| PDF server mPDF | `Utama.php` (cetakLaporan), `cetaklaporan.blade.php` |
-| Aplikasi desktop NW.js | `buat-desktop.bat`, `frontend/nw-package.json` |
-
-## Struktur folder penting
-
-```
-backend/
-  app/Http/Controllers/Utama.php   -> menerima request, membalas JSON
-  app/Models/Mdata.php             -> semua query SQL
-  routes/api.php                   -> daftar alamat API
-  resources/views/cetaklaporan.blade.php -> tampilan PDF mPDF
-  database/rihlah_quest.sql        -> database + data contoh
-frontend/
-  index.html                       -> memuat library CDN dan plugin
-  src/fungsi.js                    -> fungsi bantu (localStorage, fetch, level)
-  src/router.js                    -> daftar halaman
-  src/Home.vue, src/components/    -> Navbar, Sidebar, Footer
-  src/contents/                    -> isi setiap halaman
-  public/img/                      -> gambar pixel (unta, kuda, kurma, dll)
-```
-
-## Cara menjalankan
+## Menjalankan
 
 1. Nyalakan MySQL/MariaDB (misalnya dari XAMPP).
 2. Import file `backend/database/rihlah_quest.sql` lewat phpMyAdmin. File ini membuat database `rihlah_quest`.
@@ -77,7 +62,9 @@ npm install
 
 Akun contoh: email `musafir@rihlah.test`, password `password`.
 
-## Aplikasi desktop (NW.js)
+<details>
+<summary><b>Membuat aplikasi desktop (NW.js)</b></summary>
+<br>
 
 Unduh [NW.js](https://nwjs.io) versi Windows x64, lalu ekstrak isinya ke folder `nwjs` di sebelah `buat-desktop.bat`. Lokasi lain bisa diberikan langsung: `buat-desktop.bat "C:\lokasi\nwjs"`.
 
@@ -101,6 +88,8 @@ RihlahQuest-Desktop/
 Isi manifest `package.json`: key wajib `name`, `version`, `main` (menunjuk `dist/index.html`) dan key opsional `window` (judul, ukuran 1600x900, posisi tengah, bisa diubah ukurannya).
 
 Aplikasi desktop tetap mengambil data dari `http://localhost:8000/api/`, jadi backend Laravel dan MySQL harus dinyalakan dulu (`jalankan.bat`).
+
+</details>
 
 ## Versi baru
 

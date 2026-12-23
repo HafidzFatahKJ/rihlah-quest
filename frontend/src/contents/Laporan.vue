@@ -111,6 +111,7 @@
         Highcharts.chart('grafik', {
             chart: { type: 'column', backgroundColor: 'transparent' },
             title: { text: null },
+            palette: { colorScheme: 'light' },   // tidak ikut mode gelap Windows
             credits: { enabled: false },
             xAxis: { categories: label, title: { text: 'Tanggal' } },
             yAxis: { title: { text: 'Kebiasaan selesai' }, allowDecimals: false },

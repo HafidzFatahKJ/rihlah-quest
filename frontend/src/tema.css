@@ -179,3 +179,8 @@ p { max-width: 70ch; }
 
 /* Gambar pixel tetap tajam (tidak buram) walau diperbesar */
 .pixel { image-rendering: pixelated; height: auto; }
+
+/* Tema aplikasi selalu terang. Tanpa ini tabel dan grafik ikut mode gelap Windows. */
+:root { color-scheme: light; }
+/* Tautan lompat dari AdminLTE hanya muncul saat dipilih lewat keyboard */
+.skip-link:not(:focus) { transform: translateY(-120%); }
